@@ -4,8 +4,15 @@
 #include <stdint.h>
 #include "voice.h"
 
-void MixerGetOutputBuffer(VoiceTable *voiceTable, int16_t *outBuff);
-// int MixerAddFrequency(); // Will return Voice ID allocated for that frequency
-// void MixerRemoveFrequency(int id) // Will need Voice ID allocated for that frequency
+typedef struct
+{
+    VoiceTable *voiceTable;
+} Mixer;
+
+Mixer *MixerInitMixer();
+void MixerDestroyMixer(Mixer *mixer);
+void MixerGetOutputBuffer(Mixer *mixer, int16_t *outBuff);
+void MixerAddFrequency(Mixer *mixer, int frequency);
+void MixerRemoveFrequency(Mixer *mixer, int id);
 
 #endif

@@ -24,11 +24,11 @@ int16_t *VoiceTableInitRefSine()
     return refSine;
 }
 
-void VoiceGetNewBuffer(Voice *voice, int16_t *refSine, int16_t *outBuff)
+void VoiceGetNewBuffer(Voice *voice, int16_t *refWave, int16_t *outBuff)
 {
     for (int i = 0; i < BUFFER_SIZE; ++i)
     {
-        outBuff[i] = refSine[voice->phase] / (voice->scaleFactor);
+        outBuff[i] = refWave[voice->phase] / (voice->scaleFactor);
 #ifdef DEBUG_VOICES
         ESP_LOGI(TAG, "Voice[%d][%d][%d]: %d", voice->id, i, voice->phase, outBuff[i]);
         vTaskDelay(pdMS_TO_TICKS(10));
@@ -52,8 +52,8 @@ VoiceTable *VoiceTableInitTable()
         voiceTable->voices[voiceIdx].id = voiceIdx;
         voiceTable->voices[voiceIdx].scaleFactor = 1;
     }
-    voiceTable->refSine = VoiceTableInitRefSine();
-    if (voiceTable->refSine == NULL)
+    voiceTable->refWave = VoiceTableInitRefSine();
+    if (voiceTable->refWave == NULL)
     {
         ESP_LOGE(TAG, "Error when allocating space for ref sine!");
         return NULL;
@@ -65,7 +65,7 @@ void VoiceTableDestroy(VoiceTable *voiceTable)
 {
     if (voiceTable != NULL)
     {
-        free(voiceTable->refSine);
+        free(voiceTable->refWave);
         free(voiceTable);
     }
 }

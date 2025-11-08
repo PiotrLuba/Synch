@@ -22,10 +22,10 @@ typedef struct
 typedef struct
 {
     Voice voices[MAX_VOICES];
-    int16_t *refSine;
+    int16_t *refWave;
 } VoiceTable;
 
-void VoiceGetNewBuffer(Voice *voice, int16_t *refSine, int16_t *outBuff);
+void VoiceGetNewBuffer(Voice *voice, int16_t *refWave, int16_t *outBuff);
 int16_t *VoiceTableInitRefSine();
 VoiceTable *VoiceTableInitTable();
 void VoiceTableDestroy(VoiceTable *voiceTable);

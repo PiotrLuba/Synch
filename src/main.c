@@ -8,23 +8,23 @@ const char *TAG = "SYNTH";
 
 void audio_mixer_task()
 {
-    VoiceTable *vt = VoiceTableInitTable();
+    Mixer *mixer = MixerInitMixer();
     int16_t *outBuff = heap_caps_calloc(BUFFER_SIZE, sizeof(int16_t), MALLOC_CAP_8BIT);
-    vt->voices[0].isActive = true;
-    vt->voices[1].isActive = true;
-    vt->voices[2].isActive = true;
-    // vt->voices[3].isActive = true;
-    // vt->voices[4].isActive = true;
-    vt->voices[0].freq = 10;
-    vt->voices[1].freq = 20;
-    vt->voices[2].freq = 30;
-    // vt->voices[3].freq = 40;
-    // vt->voices[4].freq = 50;
+    MixerAddFrequency(mixer, 10);
+    MixerAddFrequency(mixer, 20);
+    MixerAddFrequency(mixer, 30);
+    MixerAddFrequency(mixer, 40);
+    MixerAddFrequency(mixer, 50);
+    MixerAddFrequency(mixer, 60);
+    MixerRemoveFrequency(mixer, 19);
+    MixerRemoveFrequency(mixer, 10);
+    MixerAddFrequency(mixer, 60);
 
-    while (true)
+    int i = 0;
+    while (i < 3)
     {
         memset(outBuff, 0, BUFFER_SIZE * sizeof(int16_t));
-        MixerGetOutputBuffer(vt, outBuff);
+        MixerGetOutputBuffer(mixer, outBuff);
 #ifdef DEBUG_MIXER
         for (int index = 0; index < BUFFER_SIZE; ++index)
         {
@@ -32,7 +32,9 @@ void audio_mixer_task()
             vTaskDelay(pdMS_TO_TICKS(10));
         }
 #endif
+        ++i;
     }
+    MixerDestroyMixer(mixer);
     vTaskDelete(NULL);
 }
 
