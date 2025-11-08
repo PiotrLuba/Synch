@@ -1,37 +1,32 @@
 #ifndef VOICE_H
 #define VOICE_H
 
-#include <stdio.h>
 #include <stdint.h>
-#include <string.h>
-#include "esp_log.h"
-#include "esp_partition.h"
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
-#include "esp_timer.h"
-
 #include "globals.h"
+#include "freertos/FreeRTOS.h"
+
+#define SAMPLE_RATE 48000
+#define NUM_SAMPLES 48000
+#define MAX_VOICES 5
+#define BUFFER_SIZE 480
 
 typedef struct
 {
     int id;
     bool isActive;
-    bool isValid;
     int freq;
     int phase;
-    int16_t amplitude;
-    int16_t *buffer;
+    int16_t scaleFactor;
 } Voice;
 
 typedef struct
 {
-    Voice voices[VOICE_MAX_VOICES];
+    Voice voices[MAX_VOICES];
+    int16_t *refSine;
 } VoiceTable;
 
-void RefSineInit(int16_t *refSine);
-void VoiceInit(Voice *voice, int id);
-void VoiceDestroy(Voice *voice);
-void VoiceGenerateBuffer(Voice *voice, int16_t *refSine);
-void VoiceTableGenerateAllActiveVoices(VoiceTable *voiceTable, int16_t *refSine);
-
+void VoiceGetNewBuffer(Voice *voice, int16_t *refSine, int16_t *outBuff);
+int16_t *VoiceTableInitRefSine();
+VoiceTable *VoiceTableInitTable();
+void VoiceTableDestroy(VoiceTable *voiceTable);
 #endif
