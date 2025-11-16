@@ -10,18 +10,18 @@ void audio_mixer_task()
 {
     Mixer *mixer = MixerInitMixer();
     int16_t *outBuff = heap_caps_calloc(BUFFER_SIZE, sizeof(int16_t), MALLOC_CAP_8BIT);
-    MixerAddFrequency(mixer, 10);
-    MixerAddFrequency(mixer, 20);
-    MixerAddFrequency(mixer, 30);
-    MixerAddFrequency(mixer, 40);
-    MixerAddFrequency(mixer, 50);
-    MixerAddFrequency(mixer, 60);
-    MixerRemoveFrequency(mixer, 19);
-    MixerRemoveFrequency(mixer, 10);
-    MixerAddFrequency(mixer, 60);
+    VoiceTableAddFrequency(mixer->voiceTable, 10);
+    VoiceTableAddFrequency(mixer->voiceTable, 20);
+    // VoiceTableAddFrequency(mixer->voiceTable, 30);
+    // VoiceTableAddFrequency(mixer->voiceTable, 40);
+    // VoiceTableAddFrequency(mixer->voiceTable, 50);
+    // VoiceTableAddFrequency(mixer->voiceTable, 60);
+    // VoiceTableRemoveFrequency(mixer->voiceTable, 19);
+    // VoiceTableRemoveFrequency(mixer->voiceTable, 10);
+    // VoiceTableAddFrequency(mixer->voiceTable, 60);
 
     int i = 0;
-    while (i < 3)
+    while (i < 10)
     {
         memset(outBuff, 0, BUFFER_SIZE * sizeof(int16_t));
         MixerGetOutputBuffer(mixer, outBuff);

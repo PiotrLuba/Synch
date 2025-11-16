@@ -12,7 +12,5 @@ typedef struct
 Mixer *MixerInitMixer();
 void MixerDestroyMixer(Mixer *mixer);
 void MixerGetOutputBuffer(Mixer *mixer, int16_t *outBuff);
-void MixerAddFrequency(Mixer *mixer, int frequency);
-void MixerRemoveFrequency(Mixer *mixer, int id);
 
 #endif
