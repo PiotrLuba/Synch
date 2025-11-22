@@ -5,11 +5,8 @@
 #include "globals.h"
 #include "freertos/FreeRTOS.h"
 
-#define SAMPLE_RATE 48000
-#define NUM_SAMPLES 48000
 #define TABLE_SIZE 4096
 #define MAX_VOICES 5
-#define BUFFER_SIZE 480
 
 typedef enum
 {
@@ -34,14 +31,14 @@ typedef struct
 {
     Voice voices[MAX_VOICES];
     int numofActiveVoices;
-    int16_t *refWave;
+    SAMPLE_T *refWave;
 } VoiceTable;
 
 // Voice
-int16_t VoiceGetNewSample(Voice *voice, int16_t *refWave);
+SAMPLE_T VoiceGetNewSample(Voice *voice, SAMPLE_T *refWave);
 
 // VoiceTable
-int16_t *VoiceTableInitRefSine();
+SAMPLE_T *VoiceTableInitRefSine();
 VoiceTable *VoiceTableInitTable();
 void VoiceTableDestroy(VoiceTable *voiceTable);
 void VoiceTableUpdateScaleFactor(VoiceTable *voiceTable);

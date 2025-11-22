@@ -2,10 +2,11 @@
 #include "esp_partition.h"
 #include "esp_log.h"
 #include "freertos/task.h"
+#include "globals.h"
 
-int16_t *VoiceTableInitRefSine()
+SAMPLE_T *VoiceTableInitRefSine()
 {
-    int16_t *refSine = heap_caps_calloc(TABLE_SIZE, sizeof(int16_t), MALLOC_CAP_8BIT);
+    SAMPLE_T *refSine = heap_caps_calloc(TABLE_SIZE, sizeof(SAMPLE_T), MALLOC_CAP_8BIT);
     if (refSine == NULL)
     {
         ESP_LOGE(TAG, "Could not allocate space for ref sine!");
@@ -20,18 +21,18 @@ int16_t *VoiceTableInitRefSine()
         ESP_LOGE(TAG, "Sinewave partition not found!");
         return NULL;
     }
-    esp_partition_read(sinePartition, 0, refSine, TABLE_SIZE * sizeof(int16_t));
+    esp_partition_read(sinePartition, 0, refSine, TABLE_SIZE * sizeof(SAMPLE_T));
     return refSine;
 }
 
-int16_t VoiceGetNewSample(Voice *voice, int16_t *refWave)
+SAMPLE_T VoiceGetNewSample(Voice *voice, SAMPLE_T *refWave)
 {
     voice->phaseAcc += voice->phaseInc;
     if (voice->phaseAcc >= TABLE_SIZE)
         voice->phaseAcc -= TABLE_SIZE;
     int index = (int)voice->phaseAcc;
     float fraction = voice->phaseAcc - index;
-    int16_t sample = (int16_t)((refWave[index] * (1 - fraction) + refWave[(index + 1) % TABLE_SIZE] * fraction) / voice->scaleFactor);
+    SAMPLE_T sample = (SAMPLE_T)((refWave[index] * (1 - fraction) + refWave[(index + 1) % TABLE_SIZE] * fraction) / voice->scaleFactor);
     return sample;
 }
 
